@@ -45,7 +45,7 @@
       + '<div class="gt-service-card"><div class="gt-service-mark">GT</div>'
       + '<div class="gt-service-eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p>'+body+'</p>'
       + (checking ? '<div class="gt-service-pulse" aria-hidden="true"></div>' : action)
-      + '<div class="gt-service-links"><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></div>'+diagnostic+'</div></div>'
+      + '<div class="gt-service-links"><a href="/support.html">Support</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div>'+diagnostic+'</div></div>'
 
     var retry = document.getElementById('gt-service-retry')
     if (retry) retry.addEventListener('click', function(){
