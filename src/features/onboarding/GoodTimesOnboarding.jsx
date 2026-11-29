@@ -55,6 +55,11 @@ function Progress({ step }) {
   </div>
 }
 
+// Web uses the clean /privacy and /terms addresses; the bundled iOS app opens the .html files.
+const legalHref=page=>(typeof window!=='undefined'&&window.Capacitor?.isNativePlatform?.())?`/${page}.html`:`/${page}`
+const LEGAL_LINK = { color: 'rgba(255,255,255,.72)', textDecoration: 'underline' }
+const LegalLinks = ({ prefix }) => <p style={{ margin: '16px 0 0', fontSize: 12, lineHeight: 1.6, color: 'rgba(255,255,255,.5)' }}>{prefix}<a href={legalHref('privacy')} target="_blank" rel="noreferrer" style={LEGAL_LINK}>Privacy Policy</a> and <a href={legalHref('terms')} target="_blank" rel="noreferrer" style={LEGAL_LINK}>Terms of Service</a>.</p>
+
 export default function GoodTimesOnboarding({ onComplete }) {
   const [screen, setScreen] = useState('welcome')
   const [mode, setMode] = useState('signup')
@@ -134,6 +139,7 @@ export default function GoodTimesOnboarding({ onComplete }) {
       <p style={{ color: 'rgba(255,255,255,.58)', lineHeight: 1.6, margin: '0 0 34px' }}>Your city. Your vibe. Your night.<br />A free account keeps your saves, plans and recommendations with you.</p>
       <button style={primary()} onClick={() => { setMode('signup'); setScreen('auth') }}>Get Started</button>
       <button onClick={() => { setMode('signin'); setScreen('auth') }} style={{ ...primary(), marginTop: 12, color: GOLD, background: 'rgba(255,255,255,.06)', border: `1px solid ${GOLD}55` }}>I Already Have an Account</button>
+      <LegalLinks prefix="By continuing you agree to our " />
     </div>
   </div>
 
@@ -181,6 +187,7 @@ export default function GoodTimesOnboarding({ onComplete }) {
           <input value={password} onChange={event => setPassword(event.target.value)} type="password" placeholder="Password — 8+ characters" style={field} />
           <button disabled={!authValid || busy} onClick={authenticate} style={{ ...primary(authValid && !busy), marginTop: 16 }}>{busy ? 'Opening…' : mode === 'signup' ? 'Create Account' : 'Sign In'}</button>
           {mode === 'signin' && <button onClick={() => { setScreen('forgot'); setError(''); setNotice('') }} style={{ width: '100%', marginTop: 14, background: 'none', border: 0, color: 'rgba(255,255,255,.55)', cursor: 'pointer' }}>Forgot password?</button>}
+          <LegalLinks prefix={mode === 'signup' ? 'By creating an account you agree to our ' : 'By signing in you agree to our '} />
         </>}
         {error && <div role="alert" style={{ marginTop: 14, padding: 12, borderRadius: 10, color: '#ff8585', background: 'rgba(239,68,68,.12)', border: '1px solid rgba(239,68,68,.25)' }}>{error}</div>}
         {notice && <div style={{ marginTop: 14, padding: 12, borderRadius: 10, color: '#f2d48d', background: 'rgba(212,168,83,.1)', border: '1px solid rgba(212,168,83,.25)', lineHeight: 1.5 }}>{notice}</div>}
