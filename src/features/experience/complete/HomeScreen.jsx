@@ -112,5 +112,6 @@ export default function HomeScreen({events=[],venues=[],profile,savedKeys,onEven
     {sponsored}
    </>}
   </>}
+  <footer className="gtk-home-footer" style={{margin:'24px 0 8px',padding:'0 16px',fontSize:12,lineHeight:1.6,color:'rgba(255,255,255,.55)',textAlign:'center'}}>Operated by Washington Parq LLC</footer>
  </Themed>
 }
