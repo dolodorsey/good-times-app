@@ -1,6 +1,7 @@
 import React,{useMemo,useState} from 'react'
 import AdSlot from './AdSlot.jsx'
-import {Themed,ScreenHero,SearchBar,CategoryCards,Rail,BuildTrio,ConciergeBand,PhotoTile,Skeletons,Empty,SCENES} from './Kit.jsx'
+import {Themed,ScreenHero,SearchBar,Rail,ConciergeBand,Skeletons,Empty,SCENES,Icon} from './Kit.jsx'
+import './good-times-home-v2.css'
 import {EventPoster,VenuePoster} from './posters.jsx'
 import HomeTimeline from './HomeTimeline.jsx'
 import {State} from './Cards.jsx'
@@ -33,19 +34,63 @@ function BestRail({items,now,savedKeys,onEvent,onSave,onSeeAll}){
  </Rail>
 }
 
-const MOODS=[
- {id:'restaurants',label:'Food',sub:'Dining',icon:'food',tone:'food'},
- {id:'nightlife-venues',label:'Drinks',sub:'Bars & Lounges',icon:'cocktail',tone:'drinks'},
- {id:'nightlife-events',label:'Nightlife',sub:'Clubs & Parties',icon:'music',tone:'nightlife'},
- {id:'brunch',label:'Brunch',sub:'Day Parties & Eats',icon:'sun',tone:'brunch'},
- {id:'events',label:'Events',sub:'Concerts & More',icon:'ticket',tone:'events'},
- {id:'interactive',label:'Interactive',sub:'Games & Activities',icon:'game',tone:'interactive'},
- {id:'sports',label:'Sports',sub:'Teams & Games',icon:'ball',tone:'sports'},
- {id:'date-night',label:'Date Night',sub:'Two of you',icon:'heart',tone:'date'},
- {id:'wellness',label:'Wellness',sub:'Self Care',icon:'lotus',tone:'wellness'},
- {id:'hotels',label:'Hotels',sub:'Stay & Reset',icon:'bed',tone:'hotels'},
- {id:'places',label:'More',sub:'Everything Else',icon:'grid',tone:'more'},
+// Home → Explore Atlanta (owner 2026-11-30): every destination visible at once in a 5-across photo grid.
+// Every tile routes to an existing, real destination (navigateTo in GoodTimesCommandAppV4). Art is editorial decoration only.
+const BG='https://dzlmtvodpyhetvektfuo.supabase.co/storage/v1/object/public/good-times-backgrounds'
+export const EXPLORE=[
+ {id:'restaurants',label:'Food & Dining',icon:'food',tone:'food',image:`${BG}/gt-cat-family.webp`},
+ {id:'nightlife-venues',label:'Drinks & Lounges',icon:'cocktail',tone:'drinks',image:`${BG}/explore-cat-drinks.jpg`},
+ {id:'nightlife-events',label:'Nightlife',icon:'music',tone:'nightlife',image:`${BG}/explore-cat-nightlife.jpg`},
+ {id:'events',label:'Events',icon:'ticket',tone:'events',image:`${BG}/explore-cat-music.jpg`},
+ {id:'brunch',label:'Brunch',icon:'sun',tone:'brunch',image:`${BG}/gt-cat-drinks.webp`},
+ {id:'concerts',label:'Concerts',icon:'mic',tone:'concerts',image:`${BG}/gt-cat-music.webp`},
+ {id:'comedy',label:'Comedy & Shows',icon:'masks',tone:'comedy',image:`${BG}/gt-cat-sports.webp`},
+ {id:'sports',label:'Sports',icon:'ball',tone:'sports',image:`${BG}/explore-cat-sports.jpg`},
+ {id:'interactive',label:'Games & Play',icon:'game',tone:'interactive',image:`${BG}/gt-bg-neon-skyline.webp`},
+ {id:'date-night',label:'Date Night',icon:'heart',tone:'date',image:`${BG}/gt-cat-mood-bougie.webp`},
+ {id:'culture',label:'Arts & Culture',icon:'palette',tone:'culture',image:`${BG}/gt-cat-mood-date.webp`},
+ {id:'family',label:'Family & Kids',icon:'family',tone:'family',image:`${BG}/gt-bg-courtyard-evening.webp`},
+ {id:'free',label:'Free in the A',icon:'gift',tone:'free',image:`${BG}/gt-bg-skyline-terrace.webp`},
+ {id:'wellness',label:'Wellness',icon:'lotus',tone:'wellness',image:`${BG}/gt-bg-penthouse-view.webp`},
+ {id:'hotels',label:'Hotels',icon:'bed',tone:'hotels',image:`${BG}/gt-bg-waterfront-venue.webp`},
 ]
+// "What's your vibe?" — each chip opens a real destination or runs a real GOOD TIMES search over verified inventory.
+// Only queries verified (2026-11-30, live Atlanta data) to return results are listed — no chip leads to an empty page.
+export const VIBES=[
+ {target:'tonight',label:'Out Tonight',icon:'moon'},
+ {q:'rooftop',label:'Rooftops',icon:'building'},
+ {q:'cocktail',label:'Cocktails',icon:'cocktail'},
+ {q:'jazz',label:'Jazz & Soul',icon:'music'},
+ {q:'brunch',label:'Brunch',icon:'sun'},
+ {q:'steakhouse',label:'Steakhouses',icon:'flame'},
+ {q:'seafood',label:'Seafood',icon:'food'},
+ {q:'sushi',label:'Sushi',icon:'food'},
+ {q:'soul food',label:'Soul Food',icon:'heart'},
+ {q:'caribbean',label:'Caribbean',icon:'sun'},
+ {q:'italian',label:'Italian',icon:'food'},
+]
+const MODE_ICONS={'for-you':'sparkle',upcoming:'calendar',tonight:'moon'}
+function ExploreGrid({onSelect}){
+ return <nav className="gth-grid" aria-label="Explore Atlanta">{EXPLORE.map(it=><button type="button" key={it.id} data-gtk-tile={it.id} className={`gth-tile gth-tone-${it.tone}`} style={{'--gth-art':`url("${it.image}")`}} onClick={()=>onSelect?.(it.id,it)}><span className="gth-tile-art" aria-hidden="true"/><span className="gth-tile-icon" aria-hidden="true"><Icon name={it.icon} size={18} stroke={1.9}/></span><strong>{it.label}</strong></button>)}</nav>
+}
+function ConciergeStrip({onPlan}){
+ return <aside className="gth-concierge" aria-label="The GOOD TIMES Concierge" style={{'--gth-art':`url("${SCENES.lounge}")`}}>
+  <div className="gth-concierge-head"><span className="gth-bell" aria-hidden="true"><Icon name="sparkle" size={20}/></span><div><h2>The GOOD TIMES <em>Concierge</em></h2><small>Plan it · Discover it · Experience it</small></div></div>
+  <div className="gth-concierge-actions">
+   <button type="button" className="is-build" onClick={()=>onPlan?.('guided')}><Icon name="calendar" size={17}/>Build It</button>
+   <button type="button" className="is-shake" onClick={()=>onPlan?.('shake')}><Icon name="shuffle" size={17}/>Shake It</button>
+   <button type="button" className="is-ask" onClick={()=>onPlan?.('ask')}><Icon name="chat" size={17}/>Ask GOOD TIMES</button>
+  </div>
+ </aside>
+}
+function WeekendEdit({count,onOpen}){
+ if(!count)return null
+ return <button type="button" className="gth-edit" onClick={onOpen} style={{'--gth-art':`url("${SCENES.drinks}")`}}>
+  <span className="gth-edit-mark"><small>THE</small><strong>ATLANTA</strong><em>Edit</em></span>
+  <span className="gth-edit-copy"><strong>{count} {count===1?'pick':'picks'} for this weekend</strong><small>Dining · Nightlife · Events · Culture</small></span>
+  <span className="gth-edit-go" aria-hidden="true"><Icon name="chevron" size={18}/></span>
+ </button>
+}
 const WEEK_GROUPS=[
  ['concerts','Concerts',['concerts_live_music'],SCENES.concert],
  ['nightlife-events','Nightlife',['nightlife','day_parties_brunch'],SCENES.nightlife],
@@ -79,20 +124,25 @@ export default function HomeScreen({events=[],venues=[],profile,savedKeys,onEven
  },[live,night,venues,now,c.date])
  const {tonight,places,weekend,comingUp,different}=rails
  const firstName=String(profile?.full_name||'').trim().split(/\s+/)[0]
- return <Themed theme="gold" className="gtc-home gtk-home">
-  <ScreenHero size="md" eyebrow={firstName?`${greeting(c.minute).replace(',','')}, ${firstName}`.toUpperCase():greeting(c.minute).replace(',','').toUpperCase()} title="Atlanta." tagline="Great people. Better nights." image={SCENES.home} script={'Explore\nPlan\nExperience\nMore'}>
-   <SearchBar inputLabel="Search Atlanta" placeholder="What are you trying to get into?" value={q} onChange={setQ} onSubmit={v=>v.trim()&&onSearch?.(v)} onFilters={()=>q.trim()?onSearch?.(q):nav('places')}/>
+ const greet=greeting(c.minute).replace(',','')
+ return <Themed theme="gold" className="gtc-home gtk-home gth-home">
+  <ScreenHero size="md" eyebrow={(firstName?`${greet}, ${firstName}`:greet).toUpperCase()} title="What’s Good in" accent="Atlanta?" tagline="Eat · Drink · Play · Explore" image={SCENES.home} script={null}>
+   <SearchBar inputLabel="Search Atlanta" placeholder="Find restaurants, events, nightlife and more…" value={q} onChange={setQ} onSubmit={v=>v.trim()&&onSearch?.(v)} onFilters={()=>q.trim()?onSearch?.(q):nav('places')}/>
   </ScreenHero>
-  <div className="gtk-time-tabs"><nav className="gtc-tabs gt5-home-modes gtk-time-nav" aria-label="GOOD TIMES Home views">{[['for-you','For You'],['upcoming','Upcoming'],['tonight','Tonight']].map(([id,label])=><button key={id} className={id===mode?'active':''} aria-pressed={id===mode} onClick={()=>onMode(id)}>{label}</button>)}</nav><button type="button" onClick={()=>nav('weekend')}>This Weekend</button></div>
+  <div className="gtk-time-tabs gth-time"><nav className="gtc-tabs gt5-home-modes gtk-time-nav" aria-label="GOOD TIMES Home views">{[['for-you','For You'],['upcoming','Upcoming'],['tonight','Tonight']].map(([id,label])=><button key={id} className={id===mode?'active':''} aria-pressed={id===mode} onClick={()=>onMode(id)}><Icon name={MODE_ICONS[id]} size={15}/>{label}</button>)}</nav><button type="button" onClick={()=>nav('weekend')}><Icon name="calendar" size={15}/>This Weekend</button></div>
   {mode!=='for-you'?<HomeTimeline key={mode} mode={mode} events={events} venues={venues.filter(v=>!HOME_EXCLUDE.test(String(v.name||'').trim()))} now={now} savedKeys={savedKeys} onEvent={onEvent} onVenue={onVenue} onSave={onSave}/>:<>
-   <section className="gtk-section gtk-moods"><header className="gtk-section-head"><div><h2>What kind of <em>time?</em></h2></div><button type="button" className="gtk-see-all" onClick={()=>nav('places')}>See All</button></header><CategoryCards label="What kind of time" items={MOODS} onSelect={nav}/></section>
-   <BuildTrio onBuild={()=>onPlan?.('guided')} onShake={()=>onPlan?.('shake')} onAsk={()=>onPlan?.('ask')}/>
-   <AdSlot placement="home" slot={0}/>
-   <BestRail items={rails.best} now={now} savedKeys={savedKeys} onEvent={onEvent} onSave={onSave} onSeeAll={()=>onMode('upcoming')}/>
+   <section className="gtk-section gth-explore"><header className="gtk-section-head"><div><h2>Explore <em>Atlanta</em></h2></div><button type="button" className="gtk-see-all" onClick={()=>nav('places')}>All Categories<Icon name="arrow" size={16}/></button></header><ExploreGrid onSelect={nav}/></section>
+   <section className="gtk-section gth-vibes"><header className="gtk-section-head"><div><h2>What’s Your <em>Vibe?</em></h2></div><button type="button" className="gtk-see-all" onClick={()=>onPlan?.('guided')}>Plan My Night<Icon name="arrow" size={16}/></button></header><div className="gth-vibe-row" role="group" aria-label="Search by vibe">{VIBES.map(v=><button type="button" key={v.label} onClick={()=>v.target?nav(v.target):onSearch?.(v.q)}><Icon name={v.icon} size={15}/>{v.label}</button>)}</div></section>
    {error&&<State error title="Couldn’t refresh all recommendations" body={error} action={<button onClick={onRetry}>Retry</button>}/>}
    {loading&&!events.length&&!venues.length?<Skeletons/>:<>
-    {rails.nightRows.length>0&&<Rail title={night.title} accent="in Atlanta" kicker={night.kicker} onSeeAll={()=>onMode(night.next?'upcoming':'tonight')}>{rails.nightRows.map(e=><EventPoster key={e.event_key} event={e} now={now} savedKeys={savedKeys} onEvent={onEvent} onSave={onSave}/>)}</Rail>}
+    {rails.nightRows.length>0&&<Rail title={night.title} accent="in Atlanta" kicker={night.kicker} className="gth-now" onSeeAll={()=>onMode(night.next?'upcoming':'tonight')}>{rails.nightRows.map(e=><EventPoster key={e.event_key} event={e} now={now} savedKeys={savedKeys} onEvent={onEvent} onSave={onSave}/>)}</Rail>}
+   </>}
+   <ConciergeStrip onPlan={onPlan}/>
+   <AdSlot placement="home" slot={0}/>
+   <BestRail items={rails.best} now={now} savedKeys={savedKeys} onEvent={onEvent} onSave={onSave} onSeeAll={()=>onMode('upcoming')}/>
+   {!(loading&&!events.length&&!venues.length)&&<>
     <Rail title="Top Places" accent="in Atlanta" kicker="VERIFIED PICKS" onSeeAll={()=>nav('places')}>{places.length?places.map(v=><VenuePoster key={v.id} venue={v} savedKeys={savedKeys} onVenue={onVenue} onSave={onSave}/>):<Empty title="Places are loading" body="Verified Atlanta places will appear here."/>}</Rail>
+    <WeekendEdit count={weekend.length} onOpen={()=>nav('weekend')}/>
     {weekend.length>0&&<Rail title="This" accent="Weekend" kicker="FRI – SUN" onSeeAll={()=>nav('weekend')}>{weekend.map(e=><EventPoster key={e.event_key} event={e} now={now} savedKeys={savedKeys} onEvent={onEvent} onSave={onSave}/>)}</Rail>}
     {comingUp.length>0&&<Rail title="Coming" accent="Up" kicker="PLAN AHEAD" onSeeAll={()=>onMode('upcoming')}>{comingUp.map(e=><EventPoster key={e.event_key} event={e} now={now} savedKeys={savedKeys} onEvent={onEvent} onSave={onSave}/>)}</Rail>}
     {different.length>0&&<Rail title="Something" accent="Different" kicker="PLAY · COMPETE · CONNECT" onSeeAll={()=>nav('interactive')}>{different.map(v=><VenuePoster key={v.id} venue={v} size="sm" showAction={false} savedKeys={savedKeys} onVenue={onVenue} onSave={onSave}/>)}</Rail>}
