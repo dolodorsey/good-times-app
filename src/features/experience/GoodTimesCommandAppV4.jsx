@@ -348,6 +348,7 @@ export default function GoodTimesCommandAppV4({onAuth=null}){
       case 'culture':return ent({kind:'events',category:'arts_museums_culture'})
       case 'sports':return ent({kind:'sports'})
       case 'interactive':return ent({kind:'interactive'})
+      case 'free':return ent({kind:'free'})
       case 'weekend':return ent({kind:'hub',mode:'weekend'})
       case 'tonight':return ent({kind:'hub',mode:'tonight'})
       case 'events':case 'entertainment':return ent({kind:'hub',mode:'upcoming'})

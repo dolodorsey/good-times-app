@@ -1,0 +1,136 @@
+/* GOOD TIMES Home v2 — owner request 2026-11-30: "easier for customers to see more at once, and colors and images and everything."
+ * Scope: the Home tab only (.gth-home). Nothing here touches Places, Entertainment, Plan, Profile, details or navigation.
+ * Reference: owner mockup "Good_Times_Atlanta_Discovery_App" — compact cinematic hero, one-row time chips,
+ * every Explore destination visible at once with photos + color, vibe chips, compact concierge strip.
+ */
+.gth-home{
+  --gth-food:#ff5a4e;--gth-drinks:#b46bff;--gth-nightlife:#ff3db4;--gth-events:#3d8bff;--gth-brunch:#ffb23d;
+  --gth-concerts:#8a5cff;--gth-comedy:#ff7a45;--gth-sports:#2fa8ff;--gth-interactive:#22e0d0;--gth-date:#ff4f8b;
+  --gth-culture:#e8457a;--gth-family:#ff9a2e;--gth-free:#4fe08a;--gth-wellness:#5fd4b0;--gth-hotels:#5fb4ff;
+}
+
+/* ---------- Hero: shorter, skyline visible, title + search in one band ---------- */
+html body #root .gth-home .gtk-hero{min-height:0!important;padding:16px 16px 12px!important;margin-bottom:6px!important}
+html body #root .gth-home .gtk-hero-art{background-position:70% 38%!important;filter:saturate(1.22) contrast(1.06)!important}
+html body #root .gth-home .gtk-hero-shade{background:linear-gradient(90deg,rgba(5,6,7,.92) 0%,rgba(5,6,7,.55) 48%,rgba(5,6,7,.05) 100%),linear-gradient(0deg,#050607 0%,rgba(5,6,7,.25) 42%,rgba(5,6,7,0) 70%)!important}
+html body #root .gth-home .gtk-hero-copy{max-width:min(78%,560px)!important;padding-top:4px!important}
+html body #root .gth-home .gtk-hero .gtk-eyebrow{font-size:10.5px!important;letter-spacing:.28em!important}
+html body #root .gth-home .gtk-hero h1{font-size:clamp(30px,8.4vw,48px)!important;line-height:.98!important;margin-top:4px!important}
+html body #root .gth-home .gtk-hero h1 em{display:block!important;font-style:italic!important;font-size:1.22em!important;line-height:1!important}
+html body #root .gth-home .gtk-hero .gtk-tagline{margin-top:6px!important;font-size:10.5px!important;letter-spacing:.26em!important}
+html body #root .gth-home .gtk-hero-tools{margin-top:12px!important}
+html body #root .gth-home .gtk-hero .gtk-searchbar{margin:0!important}
+html body #root .gth-home .gtk-hero .gtk-search{height:46px!important;border-radius:999px!important;border-color:color-mix(in srgb,var(--gtk-accent) 55%,transparent)!important;box-shadow:0 0 18px rgba(243,200,81,.18)!important}
+html body #root .gth-home .gtk-hero .gtk-search input{height:44px!important;font-size:15px!important}
+html body #root .gth-home .gtk-hero .gtk-icon-btn{width:46px!important;height:46px!important;flex-basis:46px!important;border-radius:999px!important}
+
+/* ---------- Time chips: one row, icons, gold active ---------- */
+html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time{gap:7px!important;margin-bottom:4px!important}
+html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time button{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:38px!important;padding:0 13px!important;font-size:13px!important;border-color:color-mix(in srgb,var(--gtk-accent) 45%,transparent)!important}
+html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time button .gtk-icon{flex:0 0 auto;color:var(--gtk-accent)}
+html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time button.active .gtk-icon{color:#0b0b0c}
+
+/* ---------- Section heads: tighter so more fits per screen ---------- */
+html body #root .gth-home .gtk-section{margin:14px 0 4px!important}
+html body #root .gth-home .gtk-section-head{margin-bottom:8px!important}
+html body #root .gth-home .gtk-section-head h2{font-size:clamp(20px,5.6vw,26px)!important}
+html body #root .gth-home .gtk-see-all{min-height:36px!important;font-size:13px!important}
+
+/* ---------- Explore Atlanta: every destination at once, 5 across ---------- */
+.gth-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+html body #root .gth-home .gth-tile{
+  --gth-c:var(--gth-food);
+  position:relative;isolation:isolate;overflow:hidden;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:flex-start!important;
+  min-width:0!important;width:100%!important;min-height:66px!important;height:auto!important;aspect-ratio:auto!important;padding:7px 6px 6px!important;margin:0!important;
+  border-radius:13px!important;border:1.5px solid color-mix(in srgb,var(--gth-c) 78%,transparent)!important;
+  background:#0b0c0e!important;color:#fff!important;text-align:left!important;
+  box-shadow:0 0 12px color-mix(in srgb,var(--gth-c) 30%,transparent),inset 0 0 0 1px rgba(255,255,255,.04)!important;
+  transition:transform .15s ease,box-shadow .15s ease
+}
+.gth-tile-art{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,color-mix(in srgb,var(--gth-c) 30%,transparent) 0%,rgba(5,6,7,.2) 40%,rgba(5,6,7,.9) 100%),
+  var(--gth-art) center/cover no-repeat;filter:saturate(1.2)}
+html body #root .gth-home .gth-tile-icon{display:grid!important;place-items:center;width:26px;height:26px;border-radius:9px;background:color-mix(in srgb,var(--gth-c) 82%,#000);color:#fff;box-shadow:0 0 10px color-mix(in srgb,var(--gth-c) 55%,transparent)}
+html body #root .gth-home .gth-tile strong{display:block;width:100%;font:700 10.5px/1.12 var(--gtk-sans)!important;letter-spacing:-.005em;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.9);overflow-wrap:anywhere}
+html body #root .gth-home .gth-tile:hover,html body #root .gth-home .gth-tile:focus-visible{transform:translateY(-1px);box-shadow:0 0 18px color-mix(in srgb,var(--gth-c) 55%,transparent)!important}
+html body #root .gth-home .gth-tile:active{transform:scale(.97)}
+.gth-tone-food{--gth-c:var(--gth-food)}.gth-tone-drinks{--gth-c:var(--gth-drinks)}.gth-tone-nightlife{--gth-c:var(--gth-nightlife)}.gth-tone-events{--gth-c:var(--gth-events)}
+.gth-tone-brunch{--gth-c:var(--gth-brunch)}.gth-tone-concerts{--gth-c:var(--gth-concerts)}.gth-tone-comedy{--gth-c:var(--gth-comedy)}.gth-tone-sports{--gth-c:var(--gth-sports)}
+.gth-tone-interactive{--gth-c:var(--gth-interactive)}.gth-tone-date{--gth-c:var(--gth-date)}.gth-tone-culture{--gth-c:var(--gth-culture)}.gth-tone-family{--gth-c:var(--gth-family)}
+.gth-tone-free{--gth-c:var(--gth-free)}.gth-tone-wellness{--gth-c:var(--gth-wellness)}.gth-tone-hotels{--gth-c:var(--gth-hotels)}
+html body #root .gth-home .gth-tile.gth-tone-food{--gth-c:var(--gth-food)}html body #root .gth-home .gth-tile.gth-tone-drinks{--gth-c:var(--gth-drinks)}html body #root .gth-home .gth-tile.gth-tone-nightlife{--gth-c:var(--gth-nightlife)}
+html body #root .gth-home .gth-tile.gth-tone-events{--gth-c:var(--gth-events)}html body #root .gth-home .gth-tile.gth-tone-brunch{--gth-c:var(--gth-brunch)}html body #root .gth-home .gth-tile.gth-tone-concerts{--gth-c:var(--gth-concerts)}
+html body #root .gth-home .gth-tile.gth-tone-comedy{--gth-c:var(--gth-comedy)}html body #root .gth-home .gth-tile.gth-tone-sports{--gth-c:var(--gth-sports)}html body #root .gth-home .gth-tile.gth-tone-interactive{--gth-c:var(--gth-interactive)}
+html body #root .gth-home .gth-tile.gth-tone-date{--gth-c:var(--gth-date)}html body #root .gth-home .gth-tile.gth-tone-culture{--gth-c:var(--gth-culture)}html body #root .gth-home .gth-tile.gth-tone-family{--gth-c:var(--gth-family)}
+html body #root .gth-home .gth-tile.gth-tone-free{--gth-c:var(--gth-free)}html body #root .gth-home .gth-tile.gth-tone-wellness{--gth-c:var(--gth-wellness)}html body #root .gth-home .gth-tile.gth-tone-hotels{--gth-c:var(--gth-hotels)}
+
+/* ---------- What's your vibe? chips ---------- */
+.gth-vibe-row{display:flex;gap:7px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}
+.gth-vibe-row::-webkit-scrollbar{display:none}
+html body #root .gth-home .gth-vibe-row button{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:36px!important;padding:0 13px!important;border-radius:999px!important;border:1px solid color-mix(in srgb,var(--gtk-accent) 60%,transparent)!important;background:rgba(14,15,18,.9)!important;color:#f5f2ea!important;font:600 12.5px/1 var(--gtk-sans)!important;white-space:nowrap!important}
+html body #root .gth-home .gth-vibe-row button .gtk-icon{color:var(--gtk-accent)}
+html body #root .gth-home .gth-vibe-row button:active{background:color-mix(in srgb,var(--gtk-accent) 22%,#0b0c0e)!important}
+
+/* ---------- Happening now: three-up, color-rimmed cards ---------- */
+html body #root .gth-home .gth-now .gtk-scroller>.gtk-poster{width:min(31vw,172px)!important}
+html body #root .gth-home .gth-now .gtk-poster{border-width:1.5px!important}
+html body #root .gth-home .gth-now .gtk-scroller>.gtk-poster:nth-child(3n+1){border-color:#ff4f6d!important;box-shadow:0 0 14px rgba(255,79,109,.28)!important}
+html body #root .gth-home .gth-now .gtk-scroller>.gtk-poster:nth-child(3n+2){border-color:#b46bff!important;box-shadow:0 0 14px rgba(180,107,255,.3)!important}
+html body #root .gth-home .gth-now .gtk-scroller>.gtk-poster:nth-child(3n){border-color:#ff9a2e!important;box-shadow:0 0 14px rgba(255,154,46,.28)!important}
+html body #root .gth-home .gth-now .gtk-poster h3{font-size:15px!important}
+html body #root .gth-home .gth-now .gtk-poster p{font-size:11px!important}
+html body #root .gth-home .gth-now .gtk-poster-action{min-height:34px!important;font-size:12px!important;margin:0 8px 8px!important}
+
+/* ---------- Concierge strip: Build / Shake / Ask in one row ---------- */
+.gth-concierge{position:relative;isolation:isolate;overflow:hidden;margin:16px 0 6px;padding:12px;border-radius:18px;border:1px solid rgba(243,200,81,.55);box-shadow:0 0 22px rgba(243,200,81,.14)}
+.gth-concierge::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,7,.62),rgba(5,6,7,.9) 55%),var(--gth-art) left center/cover no-repeat}
+.gth-concierge-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.gth-bell{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(180deg,#ffdf8a,#e9b83f);color:#0b0b0c;box-shadow:0 0 16px rgba(243,200,81,.4)}
+html body #root .gth-home .gth-concierge h2{margin:0!important;font:600 clamp(19px,5.4vw,24px)/1.05 var(--gtk-serif)!important;color:#fff!important}
+html body #root .gth-home .gth-concierge h2 em{font-style:italic;color:var(--gtk-accent)}
+.gth-concierge small{display:block;margin-top:3px;font:700 9.5px/1.2 var(--gtk-sans);letter-spacing:.2em;text-transform:uppercase;color:#d9d2c3}
+.gth-concierge-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+html body #root .gth-home .gth-concierge-actions button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:44px!important;padding:0 6px!important;border-radius:12px!important;font:800 12.5px/1.05 var(--gtk-sans)!important;text-align:center!important;white-space:normal!important}
+html body #root .gth-home .gth-concierge-actions .is-build{background:linear-gradient(180deg,#ffdf8a,#e9b83f)!important;color:#0b0b0c!important;border:0!important;box-shadow:0 0 14px rgba(243,200,81,.35)!important}
+html body #root .gth-home .gth-concierge-actions .is-shake{background:linear-gradient(180deg,#7a3dd6,#4b1f94)!important;color:#fff!important;border:1px solid #b46bff!important;box-shadow:0 0 14px rgba(180,107,255,.35)!important}
+html body #root .gth-home .gth-concierge-actions .is-ask{background:linear-gradient(180deg,#2f7dff,#1747b8)!important;color:#fff!important;border:1px solid #6aa8ff!important;box-shadow:0 0 14px rgba(61,139,255,.35)!important}
+
+/* ---------- The Atlanta Edit (this weekend) banner ---------- */
+html body #root .gth-home .gth-edit{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:76px!important;margin:16px 0 4px!important;padding:10px 12px!important;border-radius:16px!important;border:1px solid rgba(243,200,81,.6)!important;background:#0b0c0e!important;color:#fff!important;text-align:left!important}
+.gth-edit::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,7,.95) 0%,rgba(5,6,7,.82) 60%,rgba(5,6,7,.25) 100%),var(--gth-art) right center/cover no-repeat}
+.gth-edit-mark{flex:0 0 auto;display:flex;flex-direction:column;padding-right:12px;border-right:1px solid rgba(243,200,81,.45);line-height:1}
+.gth-edit-mark small{font:700 9px/1 var(--gtk-sans);letter-spacing:.2em;color:#f5f2ea}
+.gth-edit-mark strong{font:700 17px/1.05 var(--gtk-serif);letter-spacing:.02em;color:#fff}
+.gth-edit-mark em{font:italic 600 19px/1 var(--gtk-serif);color:var(--gtk-accent)}
+.gth-edit-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.gth-edit-copy strong{font:800 14px/1.15 var(--gtk-sans);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.gth-edit-copy small{font:600 9.5px/1.2 var(--gtk-sans);letter-spacing:.16em;text-transform:uppercase;color:#cfc8b8}
+.gth-edit-go{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#ffdf8a,#e9b83f);color:#0b0b0c}
+
+/* ---------- Tablet / desktop: grid widens instead of stretching ---------- */
+@media(min-width:620px){
+  .gth-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+  html body #root .gth-home .gth-tile{aspect-ratio:auto;min-height:86px!important;padding:9px!important}
+  html body #root .gth-home .gth-tile strong{font-size:12.5px!important}
+  html body #root .gth-home .gth-now .gtk-scroller>.gtk-poster{width:200px!important}
+  .gth-vibe-row{margin:0;padding:2px 0 4px;flex-wrap:wrap}
+  html body #root .gth-home .gtk-hero{padding:24px 22px 16px!important}
+}
+@media(max-width:350px){
+  .gth-grid{gap:5px}
+  html body #root .gth-home .gth-tile{padding:5px 4px 5px!important;border-radius:11px!important}
+  html body #root .gth-home .gth-tile strong{font-size:9.5px!important}
+  html body #root .gth-home .gth-tile-icon{width:22px;height:22px}
+  html body #root .gth-home .gth-concierge-actions button{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){html body #root .gth-home .gth-tile{transition:none}}
+
+/* Phones: all four time chips fit one row without sideways scrolling. */
+html body #root .gth-home .gth-tile strong{text-wrap:balance}
+@media(max-width:440px){
+  html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time{gap:6px!important;overflow-x:visible!important}
+  html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time button{flex:1 1 auto!important;justify-content:center!important;padding:0 8px!important;font-size:12.5px!important;gap:5px!important}
+  html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time button .gtk-icon{display:none}
+  html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time button.active .gtk-icon{display:inline-block}
+}
+@media(max-width:350px){html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time button{font-size:11.5px!important;padding:0 6px!important}html body.gt-complete-mode #root .gt5-app.gt5-complete[data-screen] .gth-home .gth-time button.active .gtk-icon{display:none}}

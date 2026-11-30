@@ -4,14 +4,12 @@ import { readFileSync } from 'node:fs'
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
-test('Uber reference: Home has compact Starting Soon rows, live tile counts and a one-row plan strip', () => {
-  const home = read('src/features/experience/complete/HomeScreen.jsx')
+test('Uber reference: compact list rows and live count chips are available to every screen', () => {
+  // Home itself moved to Home v2 (#240, owner request 2026-11-30), which supersedes the 11/12 Home layout.
   const kit = read('src/features/experience/complete/Kit.jsx')
-  assert.match(home, /<QuickList title=\{night\.next\?'Next':'Starting'\}/)
-  assert.match(home, /<BuildTrio compact /)
-  assert.match(home, /badge:`\$\{n\} tonight`/)
   assert.match(kit, /export function QuickList/)
   assert.match(kit, /gtk-cat-badge/)
+  assert.match(kit, /compact=false/)
 })
 
 test('Uber reference: phone cards are smaller than before but larger than Uber tiles', () => {
