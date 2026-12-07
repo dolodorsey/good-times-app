@@ -27,17 +27,17 @@
     "@capacitor/share": "^8.0.1",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.3",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@capacitor/android": "^8.5.2",
     "@capacitor/cli": "^8.5.0",
     "@capacitor/ios": "^8.5.2",
-    "@electric-sql/pglite": "0.5.8",
-    "@vitejs/plugin-react": "^6.0.5",
-    "playwright-core": "^1.62.1",
-    "vite": "8.2.4"
+    "@electric-sql/pglite": "0.6.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.65.2",
+    "vite": "8.4.1"
   },
   "engines": {
     "node": "24.x"
