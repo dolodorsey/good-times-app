@@ -44,6 +44,7 @@
   },
   "overrides": {
     "@xmldom/xmldom": "0.9.12",
-    "uuid": "11.1.1"
+    "uuid": "11.1.1",
+    "tar": "8.1.3"
   }
 }
