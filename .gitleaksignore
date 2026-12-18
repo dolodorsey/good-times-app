@@ -105,3 +105,6 @@ d3235593e8112273955159560509b13bfcf6fddb:scripts/validate-secret-exceptions.py:g
 
 # 2026-11-26: Maggiano's own public Builder.io key inside its photo link (third party, not ours). Validator checks host + key fingerprint.
 186d360360fdca5d0c929635ba8560dd44637018:supabase/data-fixes/20261112_venue_photos_and_duplicates.sql:generic-api-key:69
+
+# 2026-12-18: Public Supabase publishable key in the first SMS opt-in endpoint commit (endpoint now imports the shared KHG constants). Not a privileged credential; validator enforces sb_publishable_.
+839181dbb8339635fdc95498bb7cf4fde068d144:api/sms-opt-in.js:generic-api-key:2
