@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Good Times Text Alerts — Opt-In &amp; Program Details</title>
-<meta name="description" content="How to opt in to Good Times event text alerts, message frequency, opt-out instructions, Privacy Policy and Terms & Conditions." />
+<title>Good Times Text Alerts — Sign Up &amp; Program Details</title>
+<meta name="description" content="Sign up for Good Times event text alerts. Mobile number, SMS consent checkbox, message frequency, opt-out instructions, Privacy Policy and Terms & Conditions." />
 <style>
   body{margin:0;background:#06060c;color:#f2f0eb;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
   main{max-width:680px;margin:0 auto;padding:32px 20px 56px}
@@ -14,23 +14,46 @@
   a{color:#d4a853;text-decoration:underline}
   .brand{letter-spacing:.18em;font-size:12px;color:#d4a853;font-weight:700;margin-bottom:14px}
   .card{border:1px solid rgba(212,168,83,.25);border-radius:14px;padding:16px 18px;margin-top:18px;background:#0c0c12}
+  label.field{display:block;font-size:14px;font-weight:600;color:#fff;margin:14px 0 6px}
+  input[type="tel"]{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#12121c;color:#fff;font-size:16px}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px}
+  .consent input[type="checkbox"]{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+  .consent label{font-size:15px;color:#f2f0eb}
+  .disclosure{font-size:13px;color:#b9b4a8;margin-top:10px}
+  button{margin-top:18px;width:100%;padding:13px 18px;border:0;border-radius:10px;background:#d4a853;color:#14100a;font-size:16px;font-weight:700;cursor:pointer}
+  .note{font-size:14px;margin-top:12px;min-height:20px}
+  .note.error{color:#ff9c9c}
+  .note.ok{color:#9fe6a8}
   footer{margin-top:36px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#9c98a3}
 </style>
 </head>
 <body>
 <main>
   <div class="brand">GOOD TIMES</div>
-  <h1>Text Alerts — Opt-In &amp; Program Details</h1>
-  <p>GOOD TIMES is operated by Washington Parq LLC, 2811 Washington Ave, Houston, TX 77007. This page explains how the GOOD TIMES text message program works and how to opt in or out.</p>
+  <h1>Text Alerts — Sign Up &amp; Program Details</h1>
+  <p>GOOD TIMES is operated by Washington Parq LLC, 2811 Washington Ave, Houston, TX 77007. Use the form below to sign up for GOOD TIMES text alerts. This page is public — no account is required.</p>
 
-  <h2>How to opt in</h2>
-  <p>You opt in by creating a GOOD TIMES account in the GOOD TIMES app or at <a href="https://thegoodtimesworldwide.com">thegoodtimesworldwide.com</a> and providing your mobile phone number. By providing your mobile number, you agree to receive event notification text messages from GOOD TIMES.</p>
+  <h2>Sign up for texts</h2>
+  <form id="sms-opt-in-form" novalidate>
+    <label class="field" for="mobile-phone">Mobile phone number</label>
+    <input id="mobile-phone" name="mobile_phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(404) 555-0100" required />
+
+    <div class="consent">
+      <input id="sms-consent" name="sms_consent" type="checkbox" />
+      <label for="sms-consent">Yes, text me Good Times event updates, reminders, weekly city picks, and offers.</label>
+    </div>
+
+    <p class="disclosure">By checking this box, you agree that Washington Parq LLC, operating GOOD TIMES, may send recurring text messages to the mobile number above, including event reminders and updates, plan and itinerary updates, weekly city picks, related account notices, and GOOD TIMES offers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time. Reply HELP for help. Consent is not a condition of any purchase or of using GOOD TIMES. Privacy Policy: <a href="https://thegoodtimesworldwide.com/privacy">https://thegoodtimesworldwide.com/privacy</a> Terms: <a href="https://thegoodtimesworldwide.com/terms">https://thegoodtimesworldwide.com/terms</a></p>
+
+    <button type="submit">Sign up for texts</button>
+    <p class="note" id="form-note" role="status" aria-live="polite"></p>
+  </form>
 
   <h2>What you will receive</h2>
-  <p>Event notifications related to your activity on GOOD TIMES, including RSVP and ticket confirmations, event reminders, and event updates (for example, a change of start time or venue).</p>
+  <p>Event reminders and updates, plan and itinerary updates, weekly city picks, related account notices, and GOOD TIMES offers. Only mobile numbers submitted on this form with the consent box checked are added to the text message program. Creating an account, buying a ticket, or making a reservation does not sign you up for texts.</p>
 
   <div class="card">
-    <p style="margin:0"><strong>Message frequency varies.</strong> Message and data rates may apply. Reply <strong>STOP</strong> to opt out at any time. Reply <strong>HELP</strong> for help. Consent to receive text messages is not a condition of any purchase.</p>
+    <p style="margin:0"><strong>Message frequency varies.</strong> Message and data rates may apply. Reply <strong>STOP</strong> to opt out at any time. Reply <strong>HELP</strong> for help. Consent to receive text messages is not a condition of any purchase or of using GOOD TIMES.</p>
   </div>
 
   <h2>Your privacy</h2>
@@ -49,5 +72,45 @@
     <p>GOOD TIMES is operated by Washington Parq LLC.</p>
   </footer>
 </main>
+<script>
+  (function () {
+    var DISCLOSURE_VERSION = 'gt-sms-disclosure-2026-12-15-v1'
+    var form = document.getElementById('sms-opt-in-form')
+    var note = document.getElementById('form-note')
+    function show(message, ok) {
+      note.textContent = message
+      note.className = 'note ' + (ok ? 'ok' : 'error')
+    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault()
+      var phone = document.getElementById('mobile-phone').value.trim()
+      var consent = document.getElementById('sms-consent').checked
+      if (!phone) { show('Enter your mobile phone number.', false); return }
+      if (!consent) { show('Check the box above to sign up for texts. Leaving it unchecked means you will not be added to text alerts.', false); return }
+      show('Signing you up…', true)
+      fetch('/api/sms-opt-in', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mobile_phone: phone,
+          sms_consent: true,
+          source_url: window.location.href,
+          disclosure_version: DISCLOSURE_VERSION
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {} }).then(function (data) { return { res: res, data: data } })
+      }).then(function (out) {
+        if (out.res.ok && out.data.ok) {
+          show(out.data.message || 'You are signed up for GOOD TIMES text alerts.', true)
+          form.reset()
+        } else {
+          show((out.data && out.data.error) || 'Something went wrong. Please try again.', false)
+        }
+      }).catch(function () {
+        show('Something went wrong. Please try again.', false)
+      })
+    })
+  })()
+</script>
 </body>
 </html>
