@@ -1,5 +1,6 @@
-const CONTENT_URL='https://dzlmtvodpyhetvektfuo.supabase.co'
-const CONTENT_KEY='sb_publishable_ekvoOK6QQ05dUZuWgzQfUw_2RgbWPFR'
+import {KHG_SUPABASE_URL,KHG_SUPABASE_ANON_KEY} from '../src/lib/supabase.js'
+const CONTENT_URL=KHG_SUPABASE_URL
+const CONTENT_KEY=KHG_SUPABASE_ANON_KEY
 const DISCLOSURE_VERSION='gt-sms-disclosure-2026-12-15-v1'
 const SOURCE_URL_DEFAULT='https://thegoodtimesworldwide.com/opt-in.html'
 const CONFIRMATION='GOOD TIMES: You\'re opted in for event updates, reminders, weekly city picks, and offers. Msg frequency varies. Msg & data rates may apply. Reply STOP to end, HELP for help.'
