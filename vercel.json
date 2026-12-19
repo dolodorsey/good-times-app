@@ -5,6 +5,14 @@
   "installCommand": "npm install",
   "rewrites": [
     {
+      "source": "/get",
+      "destination": "/get/index.html"
+    },
+    {
+      "source": "/get/",
+      "destination": "/get/index.html"
+    },
+    {
       "source": "/admin",
       "destination": "/api/not-found"
     },
