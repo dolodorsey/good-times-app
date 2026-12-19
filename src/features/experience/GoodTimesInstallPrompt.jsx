@@ -5,7 +5,7 @@ import { recordGrowthEvent } from '../../growth.js'
 function forceInstall(){try{return new URLSearchParams(location.search).get('install')==='1'}catch{return false}}
 function InstallQr(){
   const [qr,setQr]=useState('');
-  useEffect(()=>{if(typeof window==='undefined'||window.innerWidth<760)return;try{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('install','1');setQr('https://wfkohcwxxsrhcxhepfql.supabase.co/functions/v1/app-install-qr?url='+encodeURIComponent(u.toString()))}catch{}},[]);
+  useEffect(()=>{if(typeof window==='undefined'||window.innerWidth<760)return;try{const u=new URL(location.href);u.hash='';u.search='';u.pathname='/get/';setQr('https://wfkohcwxxsrhcxhepfql.supabase.co/functions/v1/app-install-qr?url='+encodeURIComponent(u.toString()))}catch{}},[]);
   if(!qr)return null;
   return <aside aria-label="Scan to install app" style={{position:'fixed',right:22,bottom:22,zIndex:2147483002,width:188,padding:12,borderRadius:20,background:'rgba(7,8,11,.97)',border:'1px solid rgba(255,255,255,.16)',boxShadow:'0 24px 70px rgba(0,0,0,.48)',color:'#fff',fontFamily:'Arial,sans-serif'}}>
     <img src={qr} alt="QR code to install this app" width="164" height="164" style={{display:'block',width:'100%',height:'auto',borderRadius:12,background:'#fff',padding:6}}/>
@@ -37,7 +37,7 @@ export default function GoodTimesInstallPrompt({persistent=true}={}){
   return()=>{removeEventListener('beforeinstallprompt',before);removeEventListener('appinstalled',done);if(t)clearTimeout(t)}
  },[])
  if(installed)return null
- if(!show)return !persistent?null:<><style>{`html[data-gt-onboarding-step]:not([data-gt-onboarding-step="welcome"]) .gt-install-pill{display:none!important}`}</style><button className="gt-install-pill" aria-label="Get GOOD TIMES app" onClick={()=>{setSteps(false);setShow(true);recordGrowthEvent('install_cta',{label:'good_times_persistent_get_app'})}} style={{position:'fixed',right:16,bottom:18,zIndex:2147482500,border:0,borderRadius:999,padding:'13px 17px',background:'linear-gradient(100deg,#ffcf64,#fc528b 55%,#8c7bff)',color:'#09060b',font:'900 11px/1 Arial',letterSpacing:'.08em',boxShadow:'0 16px 44px rgba(0,0,0,.35)',cursor:'pointer'}}>GET GOOD TIMES ↗</button></>
+ if(!show)return !persistent?null:<><style>{`html[data-gt-onboarding-step]:not([data-gt-onboarding-step="welcome"]) .gt-install-pill{display:none!important}`}</style><button className="gt-install-pill" aria-label="Get GOOD TIMES app" onClick={()=>{if(prompt){const event=prompt;setPrompt(null);event.prompt().catch(()=>location.assign('/get/'));return}location.assign('/get/');recordGrowthEvent('install_cta',{label:'good_times_persistent_get_app'})}} style={{position:'fixed',right:16,bottom:18,zIndex:2147482500,border:0,borderRadius:999,padding:'13px 17px',background:'linear-gradient(100deg,#ffcf64,#fc528b 55%,#8c7bff)',color:'#09060b',font:'900 11px/1 Arial',letterSpacing:'.08em',boxShadow:'0 16px 44px rgba(0,0,0,.35)',cursor:'pointer'}}>GET GOOD TIMES ↗</button></>
  const close=()=>{set('gt:pwa-dismissed',String(Date.now()));setShow(false)}
  const install=async()=>{recordGrowthEvent('install_cta',{label:'good_times_home_screen_install'});if(prompt){const r=await prompt.prompt();setPrompt(null);if(r.outcome==='accepted')setShow(false);return}setSteps(true)}
  return <div className="gt-install" role="dialog" aria-modal="true" aria-label="Install GOOD TIMES">
